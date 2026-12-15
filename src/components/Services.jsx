@@ -1,15 +1,11 @@
 import { ArrowUpRight, Blocks, Bot, Network, Fingerprint } from "lucide-react";
 import Reveal from "./Reveal.jsx";
-
-const services = [
-  { n:"01", icon:Blocks, title:"Sistemas personalizados", text:"Soluções construídas em torno da sua realidade, dos seus processos e dos seus objetivos.", detail:"DO PLANEJAMENTO À ENTREGA" },
-  { n:"02", icon:Bot, title:"Automações inteligentes", text:"Conectamos tarefas e eliminamos etapas repetitivas para devolver tempo ao que faz seu negócio avançar.", detail:"MENOS ATRITO. MAIS FLUXO." },
-  { n:"03", icon:Network, title:"Integrações digitais", text:"Ferramentas que conversam entre si, informações que circulam e processos que finalmente se entendem.", detail:"TUDO CONECTADO" },
-  { n:"04", icon:Fingerprint, title:"Produtos e experiências", text:"Do conceito à interface, transformamos ideias em produtos digitais úteis, claros e memoráveis.", detail:"IDEIAS COM IDENTIDADE" },
+import { whatsappUrl } from "../config/contact.js";
+const services=[
+ {n:"01",icon:Blocks,title:"Sistemas personalizados",text:"Soluções construídas em torno da sua realidade, dos seus processos e dos seus objetivos.",example:"Ex.: painel para acompanhar pedidos e clientes.",message:"Olá! Quero conversar sobre um sistema personalizado."},
+ {n:"02",icon:Bot,title:"Automações",text:"Conectamos tarefas e eliminamos etapas repetitivas para devolver tempo ao que faz seu negócio avançar.",example:"Ex.: orçamento enviado automaticamente pelo WhatsApp.",message:"Olá! Quero saber mais sobre automações."},
+ {n:"03",icon:Network,title:"Integrações",text:"Ferramentas que conversam entre si, informações que circulam e processos que finalmente se entendem.",example:"Ex.: pedidos do site sincronizados com seu sistema.",message:"Olá! Quero conversar sobre integração de sistemas."},
+ {n:"04",icon:Fingerprint,title:"Produtos digitais",text:"Do conceito à interface, transformamos ideias em produtos digitais úteis, claros e fáceis de usar.",example:"Ex.: área do cliente para acompanhar solicitações.",message:"Olá! Quero conversar sobre um produto digital."}
 ];
-
-function Services(){
- return <section className="section services" id="servicos"><div className="section-heading"><Reveal><span className="kicker">02 / COMO PODEMOS AJUDAR</span><h2>Seu desafio.<br/><span className="dim-title">Nossa próxima criação.</span></h2></Reveal><Reveal delay={.12}><p className="section-lead">Não importa se você está começando, crescendo ou reinventando seu negócio. A tecnologia precisa fazer sentido para sua realidade.</p></Reveal></div><div className="service-grid">{services.map((s,i)=>{const Icon=s.icon;return <Reveal key={s.n} delay={i*.07}><article className="service-card"><div className="service-top"><span>{s.n} / SOLUÇÃO</span><Icon size={27} strokeWidth={1.45}/></div><h3>{s.title}</h3><p>{s.text}</p><div className="service-foot"><span>{s.detail}</span><ArrowUpRight size={17}/></div><div className="service-orb"/></article></Reveal>})}</div></section>;
-}
-
+function Services(){return <section className="section services" id="servicos"><div className="section-heading"><Reveal><span className="kicker">02 / SOLUÇÕES</span><h2>Seu desafio.<br/><span className="dim-title">Nossa próxima criação.</span></h2></Reveal><Reveal delay={.12}><p className="section-lead">Desenvolvemos soluções para pequenas e médias empresas, respeitando a realidade de cada negócio.</p></Reveal></div><div className="service-grid">{services.map((s,i)=>{const Icon=s.icon;return <Reveal key={s.n} delay={i*.07}><article className="service-card"><div className="service-top"><span>{s.n} / SOLUÇÃO</span><Icon size={27} strokeWidth={1.45}/></div><h3>{s.title}</h3><p>{s.text}</p><p className="service-example">{s.example}</p><a className="service-link" href={whatsappUrl(s.message)} target="_blank" rel="noreferrer">Falar sobre isso <ArrowUpRight size={16}/></a><div className="service-orb"/></article></Reveal>})}</div></section>}
 export default Services;
