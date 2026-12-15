@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, ChevronUp } from "lucide-react";
-
-function Footer(){
- const [visible,setVisible]=useState(false);
- useEffect(()=>{const f=()=>setVisible(window.scrollY>500);window.addEventListener("scroll",f,{passive:true});return()=>window.removeEventListener("scroll",f)},[]);
- return <><footer className="footer"><a href="#inicio" className="brand"><img src="/assets/logo/nvgi-simbolo.svg" alt="" className="brand-symbol" /><span>NVGI<span className="brand-tech">TECH</span></span></a><span className="footer-line">Ideias transformadas em soluções.</span><a href="#contato" className="footer-contact">TEM UMA IDEIA? <ArrowUpRight size={14}/></a><span className="footer-copy">© {new Date().getFullYear()} NVGI TECH</span></footer><button className={visible?"back-top visible":"back-top"} onClick={()=>window.scrollTo({top:0,behavior:"smooth"})} aria-label="Voltar ao topo"><ChevronUp size={19}/></button></>;
-}
+import { ArrowUpRight, ChevronUp, Mail, MessageCircle, Instagram } from "lucide-react";
+import { EMAIL, instagramUrl, whatsappUrl } from "../config/contact.js";
+function Footer(){const [visible,setVisible]=useState(false);useEffect(()=>{const f=()=>setVisible(window.scrollY>500);window.addEventListener("scroll",f,{passive:true});return()=>window.removeEventListener("scroll",f)},[]);
+return <><footer className="footer"><a href="#inicio" className="brand"><img src="/assets/logo/nvgi-simbolo.svg" alt="NVGI Tech" className="brand-symbol"/><span>NVGI<span className="brand-tech">TECH</span></span></a><span className="footer-line">Ideias transformadas em soluções.</span><nav className="footer-links"><a href={whatsappUrl("Olá! Vim pelo site da NVGI e quero conversar.")} target="_blank" rel="noreferrer"><MessageCircle/>WhatsApp</a><a href={instagramUrl()} target="_blank" rel="noreferrer"><Instagram/>Instagram</a><a href={`mailto:${EMAIL}`}><Mail/>E-mail</a><a href="/privacidade">Política de Privacidade</a></nav><span className="footer-cnpj">CNPJ: [CNPJ]</span><span className="footer-copy">© 2026 NVGI TECH</span></footer><a className={visible?"floating-whatsapp visible":"floating-whatsapp"} href={whatsappUrl("Olá! Vim pelo site da NVGI e quero conversar.")} target="_blank" rel="noreferrer" aria-label="Chamar a NVGI no WhatsApp"><MessageCircle/></a><button className={visible?"back-top visible":"back-top"} onClick={()=>window.scrollTo({top:0,behavior:"smooth"})} aria-label="Voltar ao topo"><ChevronUp size={19}/></button></>;}
 export default Footer;
