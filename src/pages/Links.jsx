@@ -8,6 +8,6 @@ export default function Links() {
     <a className="bio-button bio-primary" href={whatsappUrl("Olá! Vim pelo Instagram e quero conversar sobre uma solução.")} target="_blank" rel="noreferrer"><MessageCircle/>Chamar no WhatsApp<ArrowUpRight/></a>
     <a className="bio-button" href={utm(VAIDEZAP_URL)} target="_blank" rel="noreferrer>Conhecer o Vai de ZAP<ArrowUpRight/></a>
     <a className="bio-button" href={utm("https://nvgitech.com.br/")}>Ver o site da NVGI<Globe/><ArrowUpRight/></a>
-    <a className="bio-button" href={`mailto:${EMAIL}`}>Mandar e-mail<Mail/><ArrowUpRight/></a>
+    <a className="bio-button" href={`mailto:${EMAIL}?subject=${encodeURIComponent("Contato pelo Instagram | utm_source=instagram&utm_medium=bio")}`}>Mandar e-mail<Mail/><ArrowUpRight/></a>
   </div><a className="bio-instagram" href={utm(instagramUrl())} target="_blank" rel="noreferrer">Instagram da NVGI Tech</a></main>;
 }
