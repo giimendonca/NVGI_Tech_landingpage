@@ -1,12 +1,11 @@
-import Header from "./components/Header.jsx";
-import Hero from "./components/Hero.jsx";
-import Ticker from "./components/Ticker.jsx";
-import Projects from "./components/Projects.jsx";
-import Services from "./components/Services.jsx";
-import About from "./components/About.jsx";
-import Contact from "./components/Contact.jsx";
-import Footer from "./components/Footer.jsx";
-
-export default function App() {
-  return <div className="app"><Header/><main><Hero/><Ticker/><Projects/><Services/><About/><Contact/></main><Footer/></div>;
+import AppHome from "./AppHome.jsx";
+import Links from "./pages/Links.jsx";
+import Privacy from "./pages/Privacy.jsx";
+import NotFound from "./pages/NotFound.jsx";
+export default function App(){
+ const path=window.location.pathname.replace(/\/$/,"")||"/";
+ if(path==="/links")return <Links/>;
+ if(path==="/privacidade")return <Privacy/>;
+ if(path==="/")return <AppHome/>;
+ return <NotFound/>;
 }
